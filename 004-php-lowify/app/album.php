@@ -37,7 +37,7 @@ $album = $albumInfos[0];
 
 $name       = htmlspecialchars($album["name"]);
 $cover      = htmlspecialchars($album["cover"]);
-$date       = htmlspecialchars($album["release_date"]);
+$date       = date("d/m/Y", strtotime($album["release_date"]));
 $artistId   = (int) $album["artist_id"];
 $artistName = htmlspecialchars($album["artist_name"]);
 
