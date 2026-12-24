@@ -15,6 +15,7 @@ HTML;
 
 echo (new HTMLPage("Lowify - Erreur"))
     ->setupBootstrap()
+        ->addStylesheet("css/style.css")
     ->setupNavigationTransition()
     ->addContent($html)
     ->render();

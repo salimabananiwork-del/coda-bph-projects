@@ -83,6 +83,7 @@ HTML;
 
 echo (new HTMLPage("Lowify - $name"))
     ->setupBootstrap()
+        ->addStylesheet("css/style.css")
     ->setupNavigationTransition()
     ->addContent($html)
     ->render();

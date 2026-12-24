@@ -46,6 +46,7 @@ HTML;
 
 echo (new HTMLPage("Lowify - Artistes"))
   ->setupBootstrap()
+      ->addStylesheet("css/style.css")
   ->setupNavigationTransition()
   ->addContent($html)
   ->render();
