@@ -9,7 +9,7 @@ $html = <<<HTML
 <div class="container mt-2">
     <h1>Oups, une erreur</h1>
     <p>$message</p>
-    <a href="artists.php">Retour à la liste des artistes</a>
+    <a href="index.php">Retour à l'accueil</a>
 </div>
 HTML;
 
