@@ -118,8 +118,9 @@ $html = <<<HTML
     .card-list img { width: 150px; height: 150px; object-fit: cover; }
 </style>
 
+<img src="img/banniere.jpg" alt="Lowify" class="banniere">
 <div class="container mt-2">
-    <h1>Lowify</h1>
+        
 
     <form action="search.php" method="get" class="mb-4">
         <input type="text" name="query" placeholder="Artiste, album ou chanson">

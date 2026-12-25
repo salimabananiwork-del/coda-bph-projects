@@ -1,24 +1,129 @@
-/* Fond noir et texte clair pour tout le site */
-body {
-    background-color: #0d0d0d;
-    color: #f2f2f2;
+@import url('https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Special+Elite&display=swap');
+
+:root {
+    --noir: #0d0d0d;
+    --gris: #1a1a1a;
+    --blanc: #f2f2f2;
+    --jaune: #ffd60a;
+    --rose: #ff2e88;
 }
 
-/* Titres en jaune, style rock */
+body {
+    background-color: var(--noir);
+    color: var(--blanc);
+    font-family: "Special Elite", "Courier New", monospace;
+}
+
 h1, h2 {
-    color: #ffd60a;
-    font-family: Impact, "Arial Black", sans-serif;
-    text-transform: uppercase;
+    color: var(--jaune);
+    font-family: "Permanent Marker", Impact, sans-serif;
     letter-spacing: 2px;
 }
 
-/* Liens en jaune, blancs au survol */
+h1 {
+    text-shadow: 3px 3px 0 var(--rose);
+}
+
+h2 {
+    display: inline-block;
+    margin-top: 30px;
+    border-bottom: 4px solid var(--rose);
+}
+
 a {
-    color: #ffd60a;
+    color: var(--jaune);
     text-decoration: none;
 }
 
 a:hover {
-    color: #ffffff;
-    text-decoration: underline;
+    color: var(--rose);
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: #000000;
+}
+
+nav a {
+    font-family: "Permanent Marker", Impact, sans-serif;
+    padding: 4px 10px;
+    border-radius: 4px;
+}
+
+nav a:hover {
+    color: var(--noir);
+    background-color: var(--jaune);
+}
+
+.card-list li,
+.artist-list > * {
+    transform: rotate(-2deg);
+    transition: transform 0.2s;
+}
+
+.card-list li:nth-child(even),
+.artist-list > *:nth-child(even) {
+    transform: rotate(2deg);
+}
+
+.card-list li:hover,
+.artist-list > *:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+.card-list img,
+.artist-list img {
+    border: 3px solid var(--blanc);
+    box-shadow: 6px 6px 0 var(--rose);
+}
+
+input {
+    background-color: var(--gris);
+    color: var(--blanc);
+    border: 2px solid var(--jaune);
+    padding: 4px 8px;
+}
+
+button {
+    background-color: var(--jaune);
+    color: var(--noir);
+    border: none;
+    padding: 4px 14px;
+    font-family: "Permanent Marker", Impact, sans-serif;
+    box-shadow: 3px 3px 0 var(--rose);
+}
+
+button:hover {
+    background-color: var(--rose);
+    color: var(--blanc);
+}/* ===== Bannière de l'accueil ===== */
+    .banniere {
+    display: block;
+    width: 100%;
+    max-width: 1344px;
+    margin: 0 auto 30px;
+    border-bottom: 4px solid #ff2e88;
+}
+
+
+/* ===== Barre de recherche ===== */
+form[action="search.php"] {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0 40px;
+}
+
+form[action="search.php"] input {
+    width: 100%;
+    max-width: 500px;
+    font-size: 1.2rem;
+    padding: 10px 16px;
+}
+
+form[action="search.php"] button {
+    font-size: 1.2rem;
+    padding: 10px 20px;
 }
