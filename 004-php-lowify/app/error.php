@@ -1,6 +1,8 @@
 <?php
+session_start();
 
 require_once "inc/page.inc.php";
+require_once "inc/nav.inc.php";
 
 $message = $_GET["message"] ?? "Une erreur inconnue est survenue.";
 $message = htmlspecialchars($message);
@@ -17,5 +19,6 @@ echo (new HTMLPage("Lowify - Erreur"))
     ->setupBootstrap()
         ->addStylesheet("css/style.css")
     ->setupNavigationTransition()
+    ->addContent(renderNavbar())
     ->addContent($html)
     ->render();

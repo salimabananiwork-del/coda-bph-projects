@@ -1,8 +1,10 @@
 <?php
+session_start();
 
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
+require_once "inc/nav.inc.php";
 
 // On lit ce que la personne a tapé, sans les espaces autour
 $query = trim($_GET["query"] ?? "");
@@ -169,5 +171,6 @@ echo (new HTMLPage("Lowify - Recherche"))
     ->setupBootstrap()
     ->addStylesheet("css/style.css")
     ->setupNavigationTransition()
+    ->addContent(renderNavbar())
     ->addContent($html)
     ->render();

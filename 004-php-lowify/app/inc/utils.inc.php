@@ -23,4 +23,3 @@ function formatListeners(int $count): string
     return (string) $count;
 }
 
-~

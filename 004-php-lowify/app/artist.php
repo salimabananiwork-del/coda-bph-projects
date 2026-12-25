@@ -1,8 +1,10 @@
 <?php
+session_start();
 
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
+require_once "inc/nav.inc.php";
 
 $id = filter_var($_GET["id"] ?? null, FILTER_VALIDATE_INT);
 if ($id === false || $id === null) {
@@ -116,6 +118,7 @@ echo (new HTMLPage("Lowify - $name"))
     ->setupBootstrap()
         ->addStylesheet("css/style.css")
     ->setupNavigationTransition()
+    ->addContent(renderNavbar())
     ->addContent($html)
     ->render();
 

@@ -4,6 +4,7 @@ session_start();
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
+require_once "inc/nav.inc.php";
 
 // Déjà connecté ? Pas besoin de s'inscrire, retour à l'accueil
 if (isset($_SESSION["user_id"])) {
@@ -115,5 +116,6 @@ echo (new HTMLPage("Lowify - Inscription"))
     ->setupBootstrap()
     ->addStylesheet("css/style.css")
     ->setupNavigationTransition()
+    ->addContent(renderNavbar())
     ->addContent($html)
     ->render();

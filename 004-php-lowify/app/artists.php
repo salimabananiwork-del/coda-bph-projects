@@ -1,9 +1,11 @@
 <?php
+session_start();
 
 require_once "inc/page.inc.php";
 require_once "inc/database.inc.php";
 require_once "inc/utils.inc.php";
 require_once "inc/components.inc.php";
+require_once "inc/nav.inc.php";
 
 $db = null;
 try {
@@ -48,5 +50,6 @@ echo (new HTMLPage("Lowify - Artistes"))
   ->setupBootstrap()
       ->addStylesheet("css/style.css")
   ->setupNavigationTransition()
+  ->addContent(renderNavbar())
   ->addContent($html)
   ->render();
