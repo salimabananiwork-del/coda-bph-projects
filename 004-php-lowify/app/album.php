@@ -46,7 +46,7 @@ $artistName = htmlspecialchars($album["artist_name"]);
 $songs = [];
 try {
     $songs = $db->executeQuery(<<<SQL
-        SELECT name, duration, note
+        SELECT id,name, duration, note
         FROM song
         WHERE album_id = :id
         ORDER BY id
@@ -55,17 +55,55 @@ try {
     handleError("Erreur lors de la récupération des titres");
 }
 
+// Les chansons likées par l'utilisateur connecté
+$likedIds = [];
+if (isset($_SESSION["user_id"])) {
+    try {
+        $likes = $db->executeQuery(<<<SQL
+            SELECT song_id
+            FROM song_like
+            WHERE user_id = :user_id
+        SQL, ["user_id" => (int) $_SESSION["user_id"]]);
+        $likedIds = array_column($likes, "song_id");
+    } catch (PDOException $e) {
+        handleError("Erreur lors de la récupération des likes");
+    }
+}
+
 $songsHtml = "";
 foreach ($songs as $song) {
     $songName = htmlspecialchars($song["name"]);
     $duration = formatDuration((int) $song["duration"]);
     $note     = number_format((float) $song["note"], 1);
+            $songId = (int) $song["id"];
+        $likeButton = "";
+        if (isset($_SESSION["user_id"])) {
+            $likeLabel = in_array($songId, $likedIds) ? "Ne plus liker" : "Liker";
+            $likeButton = <<<HTML
+                <form action="like_song.php" method="post">
+                    <input type="hidden" name="song_id" value="$songId">
+                    <button type="submit">$likeLabel</button>
+                </form>
+            HTML;
+        }
+        $songId     = (int) $song["id"];
+    $likeButton = "";
+    if (isset($_SESSION["user_id"])) {
+        $likeLabel  = in_array($songId, $likedIds) ? "Ne plus liker" : "Liker";
+        $likeButton = <<<HTML
+            <form action="like_song.php" method="post">
+                <input type="hidden" name="song_id" value="$songId">
+                <button type="submit">$likeLabel</button>
+            </form>
+        HTML;
+    }
 
     $songsHtml .= <<<HTML
         <li style="display:flex; gap:15px; margin-bottom:10px;">
             <span style="flex:1;">$songName</span>
             <span>$duration</span>
             <span>★ $note</span>
+            $likeButton
         </li>
     HTML;
 }
