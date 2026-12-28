@@ -66,8 +66,15 @@ if (empty($songs)) {
         $artistName = htmlspecialchars($song["artist_name"]);
         $songDuree = formatDuration((int) $song["duration"]);
         $note = $song["note"];
+        $songId = (int) $song["id"];
         $songsHtml .= <<<HTML
-            <li>$songName - <a href="artist.php?id=$artistId">$artistName</a> - $songDuree - ★ $note</li>
+            <li>$songName - <a href="artist.php?id=$artistId">$artistName</a> - $songDuree - ★ $note
+                <form action="remove_from_playlist.php" method="post">
+                    <input type="hidden" name="playlist_id" value="$id">
+                    <input type="hidden" name="song_id" value="$songId">
+                    <button type="submit">Retirer</button>
+                </form>
+            </li>
         HTML;
     }
     $songsHtml = "<ul>$songsHtml</ul>";
