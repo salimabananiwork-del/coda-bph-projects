@@ -8,9 +8,10 @@
 function renderNavbar(): string
 {
     if (isset($_SESSION["user_id"])) {
-        // Connecté : son e-mail et un lien de déconnexion
+    // Connecté : son e-mail et un lien de déconnexion
         $email = htmlspecialchars($_SESSION["user_email"]);
         $links = <<<HTML
+            <a href="liked_songs.php">Titres likés</a>
             <span>$email</span>
             <a href="logout.php">Déconnexion</a>
         HTML;
