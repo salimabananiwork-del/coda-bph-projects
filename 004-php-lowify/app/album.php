@@ -84,19 +84,10 @@ foreach ($songs as $song) {
                     <input type="hidden" name="song_id" value="$songId">
                     <button type="submit">$likeLabel</button>
                 </form>
+                <a href="add_to_playlist.php?song_id=$songId">Ajouter à une playlist</a>
             HTML;
         }
-        $songId     = (int) $song["id"];
-    $likeButton = "";
-    if (isset($_SESSION["user_id"])) {
-        $likeLabel  = in_array($songId, $likedIds) ? "Ne plus liker" : "Liker";
-        $likeButton = <<<HTML
-            <form action="like_song.php" method="post">
-                <input type="hidden" name="song_id" value="$songId">
-                <button type="submit">$likeLabel</button>
-            </form>
-        HTML;
-    }
+        
 
     $songsHtml .= <<<HTML
         <li style="display:flex; gap:15px; margin-bottom:10px;">
