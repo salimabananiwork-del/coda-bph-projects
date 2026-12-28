@@ -85,6 +85,10 @@ $html = <<<HTML
     <h1>$name</h1>
     <p>$nb chanson(s) - $duree</p>
     $songsHtml
+        <form action="delete_playlist.php" method="post">
+        <input type="hidden" name="playlist_id" value="$id">
+        <button type="submit">Supprimer la playlist</button>
+    </form>
     <a href="playlists.php">Retour à mes playlists</a>
 </div>
 HTML;
