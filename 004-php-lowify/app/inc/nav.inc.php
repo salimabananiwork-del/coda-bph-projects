@@ -12,6 +12,7 @@ function renderNavbar(): string
         $email = htmlspecialchars($_SESSION["user_email"]);
         $links = <<<HTML
             <a href="liked_songs.php">Titres likés</a>
+            <a href="playlists.php">Playlists</a>
             <span>$email</span>
             <a href="logout.php">Déconnexion</a>
         HTML;
