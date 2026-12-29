@@ -3382,6 +3382,64 @@ VALUES (
 /*!40000 ALTER TABLE `song` ENABLE KEYS */
 ;
 UNLOCK TABLES;
+
+--
+-- Mes artistes à moi
+--
+
+INSERT INTO `artist` (id, name, biography, cover, monthly_listeners) VALUES
+    (11, 'Blondie', 'Groupe new wave et punk de New York, mené par Debbie Harry.', 'https://picsum.photos/seed/blondie/800/800', 9000000),
+    (12, 'Blur', 'Groupe britannique de la vague britpop des années 90.', 'https://picsum.photos/seed/blur/800/800', 8000000),
+    (13, 'Måneskin', 'Groupe de rock italien, gagnant de l''Eurovision 2021.', 'https://picsum.photos/seed/maneskin/800/800', 20000000),
+    (14, 'Aerosmith', 'Groupe de hard rock américain de Boston.', 'https://picsum.photos/seed/aerosmith/800/800', 15000000),
+    (15, 'Muse', 'Trio de rock britannique au son énorme.', 'https://picsum.photos/seed/muse/800/800', 12000000),
+    (16, 'The Rolling Stones', 'Légende du rock britannique depuis les années 60.', 'https://picsum.photos/seed/stones/800/800', 25000000),
+    (17, 'Green Day', 'Groupe de punk rock californien.', 'https://picsum.photos/seed/greenday/800/800', 22000000),
+    (18, 'The Offspring', 'Groupe de punk rock californien des années 90.', 'https://picsum.photos/seed/offspring/800/800', 14000000),
+    (19, 'Nirvana', 'Groupe grunge de Seattle, mené par Kurt Cobain.', 'https://picsum.photos/seed/nirvana/800/800', 28000000),
+    (20, 'Pixies', 'Groupe de rock alternatif de Boston.', 'https://picsum.photos/seed/pixies/800/800', 10000000),
+    (21, 'System of a Down', 'Groupe de metal américain aux racines arméniennes.', 'https://picsum.photos/seed/soad/800/800', 18000000),
+    (22, 'Red Hot Chili Peppers', 'Groupe de funk rock de Los Angeles.', 'https://picsum.photos/seed/rhcp/800/800', 30000000);
+
+INSERT INTO `album` (id, name, artist_id, cover, release_date) VALUES
+    (42, 'Parallel Lines', 11, 'https://picsum.photos/seed/parallellines/800/800', '1978-09-23 00:00:00'),
+    (43, 'Blur', 12, 'https://picsum.photos/seed/bluralbum/800/800', '1997-02-10 00:00:00'),
+    (44, 'Teatro d''ira Vol. I', 13, 'https://picsum.photos/seed/teatrodira/800/800', '2021-03-19 00:00:00'),
+    (45, 'Aerosmith', 14, 'https://picsum.photos/seed/aerosmithalbum/800/800', '1973-01-05 00:00:00'),
+    (46, 'Absolution', 15, 'https://picsum.photos/seed/absolution/800/800', '2003-09-15 00:00:00'),
+    (47, 'Black Holes and Revelations', 15, 'https://picsum.photos/seed/blackholes/800/800', '2006-07-03 00:00:00'),
+    (48, 'The Resistance', 15, 'https://picsum.photos/seed/resistance/800/800', '2009-09-14 00:00:00'),
+    (49, 'Aftermath', 16, 'https://picsum.photos/seed/aftermath/800/800', '1966-06-20 00:00:00'),
+    (50, 'American Idiot', 17, 'https://picsum.photos/seed/americanidiot/800/800', '2004-09-21 00:00:00'),
+    (51, 'Americana', 18, 'https://picsum.photos/seed/americana/800/800', '1998-11-17 00:00:00'),
+    (52, 'Smash', 18, 'https://picsum.photos/seed/smash/800/800', '1994-04-08 00:00:00'),
+    (53, 'Nevermind', 19, 'https://picsum.photos/seed/nevermind/800/800', '1991-09-24 00:00:00'),
+    (54, 'Surfer Rosa', 20, 'https://picsum.photos/seed/surferrosa/800/800', '1988-03-21 00:00:00'),
+    (55, 'Toxicity', 21, 'https://picsum.photos/seed/toxicity/800/800', '2001-09-04 00:00:00'),
+    (56, 'Hypnotize', 21, 'https://picsum.photos/seed/hypnotize/800/800', '2005-11-22 00:00:00'),
+    (57, 'Californication', 22, 'https://picsum.photos/seed/californication/800/800', '1999-06-08 00:00:00');
+
+INSERT INTO `song` (id, name, artist_id, album_id, duration, note) VALUES
+    (379, 'One Way or Another', 11, 42, 210, 4.5),
+    (380, 'Song 2', 12, 43, 122, 4.6),
+    (381, 'Zitti e buoni', 13, 44, 194, 4.4),
+    (382, 'Dream On', 14, 45, 268, 4.7),
+    (383, 'Time Is Running Out', 15, 46, 236, 4.6),
+    (384, 'Supermassive Black Hole', 15, 47, 209, 4.7),
+    (385, 'Uprising', 15, 48, 303, 4.5),
+    (386, 'Paint It Black', 16, 49, 202, 4.8),
+    (387, 'American Idiot', 17, 50, 174, 4.5),
+    (388, 'Holiday', 17, 50, 232, 4.4),
+    (389, 'Boulevard of Broken Dreams', 17, 50, 260, 4.7),
+    (390, 'Pretty Fly (for a White Guy)', 18, 51, 188, 4.3),
+    (391, 'Self Esteem', 18, 52, 257, 4.6),
+    (392, 'Smells Like Teen Spirit', 19, 53, 301, 4.9),
+    (393, 'Where Is My Mind?', 20, 54, 233, 5),
+    (394, 'Toxicity', 21, 55, 219, 4.8),
+    (395, 'Aerials', 21, 55, 235, 4.6),
+    (396, 'Hypnotize', 21, 56, 189, 4.5),
+    (397, 'Lonely Day', 21, 56, 167, 4.4),
+    (398, 'Californication', 22, 57, 321, 4.7);
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */
 ;
 
@@ -3401,3 +3459,61 @@ UNLOCK TABLES;
 ;
 
 -- Dump completed on 2025-11-09 10:44:30
+
+--
+-- Mes artistes à moi
+--
+
+INSERT INTO `artist` (id, name, biography, cover, monthly_listeners) VALUES
+    (11, 'Blondie', 'Groupe new wave et punk de New York, mené par Debbie Harry.', 'https://loremflickr.com/800/800/newyork,punk?lock=11', 9000000),
+    (12, 'Blur', 'Groupe britannique de la vague britpop des années 90.', 'https://loremflickr.com/800/800/london,band?lock=12', 8000000),
+    (13, 'Måneskin', 'Groupe de rock italien, gagnant de l''Eurovision 2021.', 'https://loremflickr.com/800/800/rock,concert?lock=13', 20000000),
+    (14, 'Aerosmith', 'Groupe de hard rock américain de Boston.', 'https://loremflickr.com/800/800/guitar,rock?lock=14', 15000000),
+    (15, 'Muse', 'Trio de rock britannique au son énorme.', 'https://loremflickr.com/800/800/stage,lights?lock=15', 12000000),
+    (16, 'The Rolling Stones', 'Légende du rock britannique depuis les années 60.', 'https://loremflickr.com/800/800/vinyl,rock?lock=16', 25000000),
+    (17, 'Green Day', 'Groupe de punk rock californien.', 'https://loremflickr.com/800/800/punk,graffiti?lock=17', 22000000),
+    (18, 'The Offspring', 'Groupe de punk rock californien des années 90.', 'https://loremflickr.com/800/800/skateboard?lock=18', 14000000),
+    (19, 'Nirvana', 'Groupe grunge de Seattle, mené par Kurt Cobain.', 'https://loremflickr.com/800/800/grunge,guitar?lock=19', 28000000),
+    (20, 'Pixies', 'Groupe de rock alternatif de Boston.', 'https://loremflickr.com/800/800/alternative,band?lock=20', 10000000),
+    (21, 'System of a Down', 'Groupe de metal américain aux racines arméniennes.', 'https://loremflickr.com/800/800/metal,concert?lock=21', 18000000),
+    (22, 'Red Hot Chili Peppers', 'Groupe de funk rock de Los Angeles.', 'https://loremflickr.com/800/800/losangeles?lock=22', 30000000);
+
+INSERT INTO `album` (id, name, artist_id, cover, release_date) VALUES
+    (42, 'Parallel Lines', 11, 'https://loremflickr.com/800/800/stripes?lock=42', '1978-09-23 00:00:00'),
+    (43, 'Blur', 12, 'https://loremflickr.com/800/800/blur,lights?lock=43', '1997-02-10 00:00:00'),
+    (44, 'Teatro d''ira Vol. I', 13, 'https://loremflickr.com/800/800/theatre?lock=44', '2021-03-19 00:00:00'),
+    (45, 'Aerosmith', 14, 'https://loremflickr.com/800/800/vintage,rock?lock=45', '1973-01-05 00:00:00'),
+    (46, 'Absolution', 15, 'https://loremflickr.com/800/800/storm?lock=46', '2003-09-15 00:00:00'),
+    (47, 'Black Holes and Revelations', 15, 'https://loremflickr.com/800/800/galaxy?lock=47', '2006-07-03 00:00:00'),
+    (48, 'The Resistance', 15, 'https://loremflickr.com/800/800/stars,night?lock=48', '2009-09-14 00:00:00'),
+    (49, 'Aftermath', 16, 'https://loremflickr.com/800/800/black,white?lock=49', '1966-06-20 00:00:00'),
+    (50, 'American Idiot', 17, 'https://loremflickr.com/800/800/punk,red?lock=50', '2004-09-21 00:00:00'),
+    (51, 'Americana', 18, 'https://loremflickr.com/800/800/usa,road?lock=51', '1998-11-17 00:00:00'),
+    (52, 'Smash', 18, 'https://loremflickr.com/800/800/skull?lock=52', '1994-04-08 00:00:00'),
+    (53, 'Nevermind', 19, 'https://loremflickr.com/800/800/underwater?lock=53', '1991-09-24 00:00:00'),
+    (54, 'Surfer Rosa', 20, 'https://loremflickr.com/800/800/surf?lock=54', '1988-03-21 00:00:00'),
+    (55, 'Toxicity', 21, 'https://loremflickr.com/800/800/city,night?lock=55', '2001-09-04 00:00:00'),
+    (56, 'Hypnotize', 21, 'https://loremflickr.com/800/800/spiral?lock=56', '2005-11-22 00:00:00'),
+    (57, 'Californication', 22, 'https://loremflickr.com/800/800/california,beach?lock=57', '1999-06-08 00:00:00');
+
+INSERT INTO `song` (id, name, artist_id, album_id, duration, note) VALUES
+    (379, 'One Way or Another', 11, 42, 210, 4.5),
+    (380, 'Song 2', 12, 43, 122, 4.6),
+    (381, 'Zitti e buoni', 13, 44, 194, 4.4),
+    (382, 'Dream On', 14, 45, 268, 4.7),
+    (383, 'Time Is Running Out', 15, 46, 236, 4.6),
+    (384, 'Supermassive Black Hole', 15, 47, 209, 4.7),
+    (385, 'Uprising', 15, 48, 303, 4.5),
+    (386, 'Paint It Black', 16, 49, 202, 4.8),
+    (387, 'American Idiot', 17, 50, 174, 4.5),
+    (388, 'Holiday', 17, 50, 232, 4.4),
+    (389, 'Boulevard of Broken Dreams', 17, 50, 260, 4.7),
+    (390, 'Pretty Fly (for a White Guy)', 18, 51, 188, 4.3),
+    (391, 'Self Esteem', 18, 52, 257, 4.6),
+    (392, 'Smells Like Teen Spirit', 19, 53, 301, 4.9),
+    (393, 'Where Is My Mind?', 20, 54, 233, 5),
+    (394, 'Toxicity', 21, 55, 219, 4.8),
+    (395, 'Aerials', 21, 55, 235, 4.6),
+    (396, 'Hypnotize', 21, 56, 189, 4.5),
+    (397, 'Lonely Day', 21, 56, 167, 4.4),
+    (398, 'Californication', 22, 57, 321, 4.7);
