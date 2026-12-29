@@ -42,7 +42,7 @@ $cover     = htmlspecialchars($artist["cover"]);
 $listeners = $listeners = formatListeners((int) $artist["monthly_listeners"]);
 try {
     $topSongs = $db->executeQuery(<<<SQL
-        SELECT song.name, song.duration, song.note, album.cover
+        SELECT song.id, song.name, song.duration, song.note, album.cover
         FROM song
         JOIN album ON song.album_id = album.id
         WHERE song.artist_id = :id
@@ -59,13 +59,14 @@ foreach ($topSongs as $song) {
     $songCover = htmlspecialchars($song["cover"]);
     $duration  = formatDuration((int) $song["duration"]);
     $note      = number_format((float) $song["note"], 1);
-
+    $songId    = (int) $song["id"];
     $topSongsHtml .= <<<HTML
         <li style="display:flex; align-items:center; gap:15px; margin-bottom:10px;">
             <img src="$songCover" alt="$songName" style="width:50px; height:50px; object-fit:cover;">
             <span style="flex:1;">$songName</span>
             <span>$duration</span>
             <span>★ $note</span>
+            <a href="add_to_playlist.php?song_id=$songId">Ajouter à une playlist</a>
         </li>
     HTML;
 } $albums = [];
