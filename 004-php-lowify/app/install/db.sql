@@ -3517,3 +3517,6 @@ INSERT INTO `song` (id, name, artist_id, album_id, duration, note) VALUES
     (396, 'Hypnotize', 21, 56, 189, 4.5),
     (397, 'Lonely Day', 21, 56, 167, 4.4),
     (398, 'Californication', 22, 57, 321, 4.7);
+
+    UPDATE artist SET cover = CONCAT('https://picsum.photos/seed/artist', id, '/800/800') WHERE id >= 11;
+UPDATE album SET cover = CONCAT('https://picsum.photos/seed/album', id, '/800/800') WHERE id >= 42;
