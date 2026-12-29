@@ -58,7 +58,7 @@ try {
 $songs = [];
 try {
     $songs = $db->executeQuery(<<<SQL
-        SELECT song.name, song.duration, song.note,
+            SELECT song.id, song.name, song.duration, song.note,
                album.id AS album_id, album.name AS album_name,
                artist.id AS artist_id, artist.name AS artist_name
         FROM song
@@ -129,6 +129,7 @@ if (empty($songs)) {
         $albumName  = htmlspecialchars($song["album_name"]);
         $artistId   = (int) $song["artist_id"];
         $artistName = htmlspecialchars($song["artist_name"]);
+                $songId = (int) $song["id"];
         $items .= <<<HTML
             <li style="display:flex; gap:15px; margin-bottom:10px;">
                 <span style="flex:1;">$name</span>
@@ -136,6 +137,7 @@ if (empty($songs)) {
                 <a href="artist.php?id=$artistId">$artistName</a>
                 <span>$duration</span>
                 <span>★ $note</span>
+                <a href="add_to_playlist.php?song_id=$songId">Ajouter à une playlist</a>
             </li>
         HTML;
     }

@@ -62,6 +62,7 @@ if (empty($songs)) {
                     <input type="hidden" name="song_id" value="$songId">
                     <button type="submit">Ne plus liker</button>
                 </form>
+                <a href="add_to_playlist.php?song_id=$songId">Ajouter à une playlist</a>
             </li>
         HTML;
     }
